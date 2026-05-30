@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orchestrate the Future | AI Agent 多代理人協作系統</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-glow">
+        <div class="glow-sphere sphere-1"></div>
+        <div class="glow-sphere sphere-2"></div>
+        <div class="glow-sphere sphere-3"></div>
+    </div>
+
+    <header class="glass-header">
+        <div class="container">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16 4L28 10V22L16 28L4 22V10L16 4Z" stroke="#9D50BB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M16 12L20 16L16 20L12 16L16 12Z" fill="#6E48AA"/>
+                </svg>
+                <span>Orchestra AI</span>
+            </div>
+            <nav>
+                <a href="#hero">首頁</a>
+                <a href="#calculator">成本計算</a>
+                <a href="#simulator">協作模擬</a>
+                <a href="#resources">資源</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="container">
+                <h1 class="reveal-text">Orchestrate the Future.</h1>
+                <p class="subtitle">從一問一答，到多 Agent 協奏曲。</p>
+                <div class="hero-btns">
+                    <a href="#simulator" class="btn btn-primary">開始體驗</a>
+                    <a href="#calculator" class="btn btn-outline">了解成本</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pain Point Calculator -->
+        <section id="calculator" class="calculator">
+            <div class="container">
+                <div class="glass-card">
+                    <h2>痛點工時與成本計算器</h2>
+                    <p>人工作業究竟浪費了多少時間與金錢？</p>
+                    <div class="calc-grid">
+                        <div class="input-group">
+                            <label>每日手動處理時數 (小時)</label>
+                            <input type="range" id="hours" min="1" max="24" value="4">
+                            <span id="hours-val">4 小時</span>
+                        </div>
+                        <div class="input-group">
+                            <label>平均時薪 (USD)</label>
+                            <input type="range" id="wage" min="10" max="500" value="50">
+                            <span id="wage-val">$50</span>
+                        </div>
+                    </div>
+                    <div class="result-display">
+                        <div class="stat">
+                            <span class="label">每月損失工時</span>
+                            <span id="lost-hours" class="value">80h</span>
+                        </div>
+                        <div class="stat">
+                            <span class="label">每月損失成本</span>
+                            <span id="lost-cost" class="value">$4,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interaction Simulator -->
+        <section id="simulator" class="simulator">
+            <div class="container">
+                <h2 class="section-title">互動式工作流模擬器</h2>
+                <div class="simulator-layout">
+                    <div class="sim-main">
+                        <div class="topology-area" id="topology">
+                            <!-- SVG Connections will be rendered here -->
+                            <svg class="topo-svg" id="topo-svg"></svg>
+                            <div class="nodes">
+                                <div class="node" data-agent="pm">
+                                    <div class="node-icon">💼</div>
+                                    <span>PM</span>
+                                </div>
+                                <div class="node" data-agent="engineer">
+                                    <div class="node-icon">💻</div>
+                                    <span>Engineer</span>
+                                </div>
+                                <div class="node" data-agent="inspector">
+                                    <div class="node-icon">🔍</div>
+                                    <span>Inspector</span>
+                                </div>
+                                <div class="node" data-agent="user">
+                                    <div class="node-icon">🚀</div>
+                                    <span>Heavy User</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="sim-controls">
+                            <div class="role-selector">
+                                <button class="role-btn active" data-flow="accountant">會計師流</button>
+                                <button class="role-btn" data-flow="lawyer">律師流</button>
+                                <button class="role-btn" data-flow="researcher">研究員流</button>
+                                <button class="role-btn" data-flow="dev">工程師開發流</button>
+                            </div>
+                            <button id="start-sim" class="btn-glow">啟動協作模擬</button>
+                        </div>
+                    </div>
+                    <div class="sim-console">
+                        <div class="console-header">
+                            <span>Live Console</span>
+                            <div class="dots"><span></span><span></span><span></span></div>
+                        </div>
+                        <div id="console-output" class="console-body">
+                            <div class="line system">> 系統待命中心...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Structure Decrypt -->
+        <section id="resources" class="resources">
+            <div class="container">
+                <h2 class="section-title">結構解密與資源</h2>
+                <div class="code-container glass-card">
+                    <div class="code-header">
+                        <span>system-architecture.yaml</span>
+                        <button class="copy-btn" data-target="code-block">一鍵複製</button>
+                    </div>
+                    <pre id="code-block"><code>
+orchestration:
+  mode: dynamic_assignment
+  agents:
+    - role: PM
+      trait: innovation_driven
+      write: false
+    - role: Engineer
+      trait: tech_enthusiast
+      write: true
+    - role: Inspector
+      trait: architecture_focused
+      write: false
+    - role: HeavyUser
+      trait: ux_obsessed
+      write: false
+workflow:
+  cycle: [read_constitution, read_logs, collaborate, write_back]
+                    </code></pre>
+                </div>
+                <div class="skill-links">
+                    <p>探索更多 AI Agent 實戰技巧：</p>
+                    <a href="https://grenade.tw/blog/claude-skills-github-2026/" target="_blank" class="link-btn">
+                        <span>Claude Skills 資源庫 2026</span>
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 10L10 6M10 6H7M10 6V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="minimal-footer">
+        <div class="container">
+            <p>&copy; 2026 Orchestra Agent System Architecture. Designed for the Future.</p>
+        </div>
+    </footer>
+
+    <!-- Result Modal -->
+    <div id="result-modal" class="modal">
+        <div class="modal-content glass-card">
+            <h3>✅ 協作任務完成</h3>
+            <div class="result-json">
+                <pre><code id="json-result">{}</code></pre>
+            </div>
+            <button class="btn btn-primary" onclick="closeModal()">關閉</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
